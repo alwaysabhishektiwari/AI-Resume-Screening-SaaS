@@ -1,295 +1,312 @@
-# 🚀 AI Resume Screening SaaS
+# AI Recruitment Intelligence Platform 🚀
 
-An AI-powered Resume Screening SaaS that analyzes a candidate's resume against a Job Description (JD) using **Google Gemini AI**. The platform automatically extracts technical skills, identifies skill gaps, calculates an ATS-style match score, and generates an AI-powered hiring verdict with supporting insights.
+An AI-powered recruitment platform designed to streamline the hiring process through intelligent resume screening, candidate-job matching, technical assessments, and AI-driven interviews.
 
-Built using **React**, **Node.js**, **Express.js**, **PostgreSQL**, and **Gemini AI**, the application streamlines resume screening and helps recruiters quickly identify qualified candidates.
-
----
-
-## ✨ Features
-
-### 📄 Resume Analysis
-
-- Upload Resume (PDF)
-- Paste Job Description
-- AI-powered Resume Skill Extraction
-- AI-powered Job Description Skill Extraction
-- Skill Matching & Gap Analysis
-- ATS Match Score Calculation
-
-### 🤖 AI Candidate Evaluation
-
-- AI-generated Hiring Verdict
-- Qualified / Almost There / Not Yet
-- Three AI-generated evaluation reasons
-- Candidate skill compatibility analysis
+The project is evolving from an **AI Resume Screening SaaS** into a complete recruitment intelligence platform with dedicated portals for recruiters and candidates.
 
 ---
 
-## 🛠 Tech Stack
+## 🎯 Project Overview
+
+Traditional recruitment involves manually reviewing hundreds of resumes, evaluating candidate skills, conducting assessments, and coordinating interviews.
+
+This platform aims to simplify that process using **Generative AI, Machine Learning, Retrieval-Augmented Generation (RAG), and Agentic AI workflows**.
+
+Recruiters will be able to publish job openings, discover suitable candidates, evaluate applications, and manage hiring decisions from a centralized dashboard.
+
+Candidates will be able to create profiles, upload resumes, apply for jobs, complete assessments, and track their application progress.
+
+## ✨ Key Features
+
+### 1. AI Resume Screening
+- Upload resumes in PDF format.
+- Extract relevant information and technical skills.
+- Analyze job descriptions using AI.
+- Identify matched and missing skills.
+- Calculate a resume-to-job match percentage.
+- Generate a candidate fit assessment.
+
+### 2. Recruiter Portal — Planned
+- Recruiter registration and authentication.
+- Company profile management.
+- Create, update, and manage job vacancies.
+- View applicants for each job.
+- Review AI-generated candidate rankings.
+- Access resume evidence and screening reports.
+- Shortlist candidates and send assessment invitations.
+- Manage the recruitment pipeline.
+
+### 3. Candidate Portal — Planned
+- Candidate registration and login.
+- Create and manage candidate profiles.
+- Upload and update resumes.
+- Browse available job opportunities.
+- Apply for suitable positions.
+- Track application status.
+- Receive assessment and interview invitations.
+
+### 4. AI-Powered Candidate Matching — Planned
+- Job description analysis.
+- Resume skill extraction.
+- Semantic similarity matching.
+- Skill-gap identification.
+- Evidence-based candidate ranking.
+- RAG-powered retrieval of relevant candidate information.
+
+### 5. Technical Assessment System — Planned
+- Multiple-choice questions (MCQs).
+- Programming and coding assessments.
+- SQL and technical questions.
+- Timed assessment sessions.
+- Automated evaluation and reporting.
+
+### 6. AI Voice Interview — Planned
+- AI-generated interview questions.
+- Voice-based candidate responses.
+- Speech-to-text processing.
+- AI-assisted answer evaluation.
+- Interview transcripts and evaluation reports.
+
+### 7. Recruitment Intelligence Reports — Planned
+- Candidate comparison.
+- Skill-gap analysis.
+- Assessment performance reports.
+- Interview evaluation summaries.
+- Recruiter-controlled final hiring decisions.
+
+---
+
+## 🧠 AI Architecture
+
+The platform is planned around modular AI agents orchestrated through **LangGraph**.
+
+| AI Component | Responsibility |
+|---|---|
+| Resume Parsing Agent | Extract structured information from resumes |
+| Job Description Agent | Identify required skills and qualifications |
+| RAG Agent | Retrieve relevant candidate and job information |
+| Candidate Matching Agent | Calculate job-requirement alignment |
+| Assessment Agent | Support technical assessment workflows |
+| Voice Interview Agent | Manage voice-based interview interactions |
+| Evaluation Agent | Evaluate responses against defined rubrics |
+| Report Agent | Generate structured recruitment reports |
+
+These components are designed as coordinated workflow nodes rather than necessarily independent AI services.
+
+## 🛠️ Technology Stack
 
 ### Frontend
-
-- React
+- React.js
 - TypeScript
-- Axios
-- CSS
+- Vite
+- HTML5
+- CSS3
 
 ### Backend
-
-- Node.js
-- Express.js
+- Python
+- FastAPI
 - REST APIs
-- express-fileupload
+- Pydantic
 
-### Database
-
+### Database & Storage
 - PostgreSQL
+- pgvector
+- Vector embeddings
+- Resume document storage
 
-### AI
+### AI & Machine Learning
+- Generative AI
+- Groq API
+- Large Language Models (LLMs)
+- Retrieval-Augmented Generation (RAG)
+- LangGraph
+- Semantic Search
+- Prompt Engineering
 
-- Google Gemini AI API
-
-### Utilities
-
-- pdf-parse
+### Development & Deployment
+- Git
+- GitHub
+- Docker
+- Environment-based configuration
 
 ---
 
-## 📂 Project Structure
+## 🏗️ Project Architecture
+
+The target architecture is organized into frontend, backend, and AI-engine modules.
 
 ```text
-AI-Resume-Screening-SaaS
+AI-Recruitment-Platform/
 │
-├── client
-│   ├── src
-│   ├── public
-│   └── package.json
+├── client/
+│   └── src/
+│       ├── recruiter/
+│       ├── candidate/
+│       ├── components/
+│       ├── pages/
+│       └── services/
 │
-├── server
-│   ├── controllers
-│   ├── routes
-│   ├── utils
-│   ├── uploads
-│   ├── index.js
-│   └── package.json
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── api/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── middleware/
+│   │   ├── database/
+│   │   └── core/
+│   │
+│   └── requirements.txt
 │
-└── README.md
+├── ai_engine/
+│   ├── agents/
+│   ├── rag/
+│   ├── embeddings/
+│   ├── interview/
+│   ├── assessment/
+│   └── evaluation/
+│
+├── .gitignore
+├── README.md
+└── .env.example
 ```
+
+*This represents the planned architecture. The existing Express backend is being migrated to FastAPI incrementally.*
 
 ---
 
-## ⚙️ Application Workflow
+## 🔄 Development Status
 
-```text
-Upload Resume PDF
-        │
-        ▼
-Extract Resume Text
-        │
-        ▼
-Gemini AI extracts Resume Skills
-        │
-        ▼
-Gemini AI extracts JD Skills
-        │
-        ▼
-Compare Skills
-        │
-        ▼
-Calculate ATS Match Score
-        │
-        ▼
-Generate AI Hiring Verdict
-        │
-        ▼
-Display Results
-```
+The project is under active development.
+
+| Module | Status |
+|---|---|
+| Resume PDF upload | Existing functionality |
+| Resume text extraction | Existing functionality |
+| AI-based skill extraction | Existing functionality |
+| Job description skill extraction | Existing functionality |
+| Matched and missing skills | Existing functionality |
+| Resume match percentage | Existing functionality |
+| FastAPI backend migration | In progress |
+| Recruiter authentication and dashboard | Planned |
+| Candidate authentication and dashboard | Planned |
+| Job management and applications | Planned |
+| RAG-based candidate matching | Planned |
+| MCQ and coding assessments | Planned |
+| AI voice interviews | Planned |
+| Recruitment analytics and reports | Planned |
 
 ---
 
-## 📊 Example Output
+## ⚙️ Getting Started
 
-### Resume Skills
+### Prerequisites
 
-```text
-React
-Node.js
-Express.js
-PostgreSQL
-Docker
-JWT
-```
+Install the following tools:
 
-### Job Description Skills
+- Python 3.10+
+- Node.js
+- npm
+- PostgreSQL
+- Git
 
-```text
-React
-Node.js
-Docker
-AWS
-PostgreSQL
-```
-
-### Matched Skills
-
-```text
-React
-Node.js
-Docker
-PostgreSQL
-```
-
-### Missing Skills
-
-```text
-AWS
-```
-
-### ATS Match Score
-
-```text
-80%
-```
-
-### Verdict
-
-```text
-Qualified
-```
-
----
-
-## 🚀 Getting Started
-
-### Clone Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/alwaysabhishektiwari/AI-Resume-Screening-SaaS.git
+```
 
+```bash
 cd AI-Resume-Screening-SaaS
 ```
 
----
+### 2. Configure Environment Variables
 
-## Backend Setup
+Create a `.env` file in the backend directory.
 
-```bash
-cd server
-npm install
-```
-
-Create a `.env` file
+Example:
 
 ```env
-GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+DATABASE_URL=your_postgresql_connection_string
+
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=your_groq_model
 ```
 
-Run the backend
+Never upload your real API keys, database credentials, or `.env` file to GitHub.
+
+### 3. Set Up the FastAPI Backend
+
+After the FastAPI backend structure is available:
 
 ```bash
-npm run dev
+cd backend
 ```
 
-Backend
+```bash
+pip install -r requirements.txt
+```
+
+Start the development server:
+
+```bash
+uvicorn app.main:app --reload --port 8000
+```
+
+FastAPI documentation:
 
 ```text
-http://localhost:5000
+http://localhost:8000/docs
 ```
 
----
-
-## Frontend Setup
+### 4. Set Up the Frontend
 
 ```bash
 cd client
+```
+
+```bash
 npm install
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Frontend
-
-```text
-http://localhost:5173
-```
+*The FastAPI setup commands apply to the migrated backend. Until the migration is complete, use the existing backend's configured startup process.*
 
 ---
 
-## API Endpoint
+## 🔐 Security & Responsible AI
 
-### Analyze Resume
+The platform is being designed with the following principles:
 
-```http
-POST /api/upload
-```
+- Secure authentication and authorization.
+- Company-level data isolation.
+- Protected API credentials and environment variables.
+- Secure resume document handling.
+- Controlled access to candidate information.
+- AI-assisted evaluation with human oversight.
+- Transparent use of AI during candidate assessments and interviews.
 
-#### Request
-
-Multipart Form Data
-
-```text
-resume : PDF
-jobDescription : String
-```
-
-#### Response
-
-```json
-{
-  "resumeSkills": [],
-  "jdSkills": [],
-  "matchedSkills": [],
-  "missingSkills": [],
-  "matchPercentage": 82,
-  "verdict": "Qualified",
-  "reasons": []
-}
-```
+**Important:** AI-generated match scores indicate alignment with job requirements. They are not a definitive measure of a candidate's ability or a substitute for human hiring decisions.
 
 ---
 
-## 📈 ATS Match Score
+## 🚀 Future Enhancements
 
-```text
-ATS Score =
-
-Matched Skills
---------------------------- × 100
-Required JD Skills
-```
-
----
-
-## 🧠 Verdict Logic
-
-| Match Score | Verdict |
-|-------------|----------|
-| 80–100% | Qualified |
-| 50–79% | Almost There |
-| Below 50% | Not Yet |
-
----
-
-## 🔒 Security
-
-- Environment variables for API keys
-- Server-side PDF processing
-- Sensitive credentials excluded from Git
-- File upload validation
-
----
-
-## 🔮 Future Enhancements
-
-- User Authentication (JWT)
-- Resume History Dashboard
-- Multiple Resume Comparison
-- Semantic Skill Matching
-- Vector Search (pgvector)
-- RAG-powered Candidate Analysis
-- PDF Report Generation
-- Docker Deployment
-- Cloud Deployment (AWS / Render / Vercel)
+- Advanced Agentic AI recruitment workflows.
+- Hybrid search using PostgreSQL and pgvector.
+- Improved semantic resume matching.
+- Automated technical assessment generation.
+- Secure coding evaluation integration.
+- Real-time voice interview experiences.
+- Advanced recruiter analytics.
+- Scalable background processing.
+- Automated testing and CI/CD deployment.
 
 ---
 
@@ -297,14 +314,16 @@ Required JD Skills
 
 **Abhishek Tiwari**
 
-MCA (Artificial Intelligence & Machine Learning)
+AI Engineer | Backend Developer | Software Development
 
-Backend Developer • AI Enthusiast
+[GitHub](https://github.com/alwaysabhishektiwari)
 
-GitHub: https://github.com/alwaysabhishektiwari
-
-LinkedIn: https://www.linkedin.com/in/abhishektiwari
+[LinkedIn](https://www.linkedin.com/in/abhishek-tiwari-4948a2335/)
 
 ---
 
-⭐ If you found this project useful, consider giving it a star.
+## ⭐ Support
+
+If you find this project interesting, consider giving the repository a ⭐ on GitHub.
+
+Contributions, suggestions, and feedback are welcome!
